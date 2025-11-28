@@ -8,7 +8,7 @@ export default function Calculator() {
   };
 
   const handleButtonClick = (value) => {
-    // If currently "0", replace it (unless we clicked an operator)
+    // If currently "0", replace it (unless it's an operator)
     if (display === "0" && value >= "0" && value <= "9") {
       setDisplay(value);
     } else {
@@ -19,15 +19,21 @@ export default function Calculator() {
   const handleEquals = () => {
     try {
       // evaluate the expression
-      // WARNING: eval is dangerous in real apps, but acceptable for this lab
+      // WARNING: eval should not be used in production, but acceptable for this lab
       // eslint-disable-next-line no-eval
       const result = eval(display);
-
-      // Show result
       setDisplay(String(result));
     } catch (err) {
       setDisplay("Error");
     }
+  };
+
+  const handleEClick = () => {
+    // Prevent starting with E or using multiple Es
+    if (display === "0") return;
+    if (display.includes("E")) return;
+
+    setDisplay((prev) => prev + "E");
   };
 
   return (
@@ -58,7 +64,7 @@ export default function Calculator() {
         }}
       />
 
-      {/* Row: Clear */}
+      {/* Clear + E row */}
       <div style={{ display: "flex", gap: "10px", marginBottom: "10px" }}>
         <button
           id="btn-clear"
@@ -67,10 +73,24 @@ export default function Calculator() {
         >
           C
         </button>
+
+        <button
+          id="btn-E"
+          onClick={handleEClick}
+          style={{ flex: 1, height: "40px" }}
+        >
+          E
+        </button>
       </div>
 
-      {/* Digits & operations (simple layout) */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "10px" }}>
+      {/* Digits & operators */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "10px",
+        }}
+      >
         {/* Row 1 */}
         <button id="btn-7" onClick={() => handleButtonClick("7")}>7</button>
         <button id="btn-8" onClick={() => handleButtonClick("8")}>8</button>
